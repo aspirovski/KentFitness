@@ -51,7 +51,8 @@ fun LoginScreen() {
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center) {
 
-            UniTextField(value = email,
+            UniTextField(
+                value = email,
                 onValueChange = { email = it },
                 placeholder = "Email",
                 modifier = Modifier
@@ -59,7 +60,8 @@ fun LoginScreen() {
                     .padding(horizontal = 40.dp, vertical = 12.dp)
             )
 
-            UniTextField(value = password,
+            UniTextField(
+                value = password,
                 onValueChange = { password = it },
                 placeholder = "Password",
                 modifier = Modifier

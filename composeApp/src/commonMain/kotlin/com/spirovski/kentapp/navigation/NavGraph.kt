@@ -7,16 +7,20 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
-import com.spirovski.kentapp.screens.EditScreen
-import com.spirovski.kentapp.screens.HomeScrn
-import com.spirovski.kentapp.screens.KentSplashScreen
-import com.spirovski.kentapp.screens.mealdescription.MealDescpt
-import com.spirovski.kentapp.screens.MealsAll
-import com.spirovski.kentapp.screens.ProfileScrn
-import com.spirovski.kentapp.screens.WorkoutScrn
+import com.spirovski.kentapp.screens.edit.EditScreen
+import com.spirovski.kentapp.screens.exercises.ExercisesListScreen
+import com.spirovski.kentapp.screens.exercises_edit.EditExercisesScreen
+import com.spirovski.kentapp.screens.gym.GymScreen
+import com.spirovski.kentapp.screens.home.HomeScrn
+import com.spirovski.kentapp.screens.splash.KentSplashScreen
+import com.spirovski.kentapp.screens.meal_description.MealDescpt
+import com.spirovski.kentapp.screens.meals.MealsAll
+import com.spirovski.kentapp.screens.workout.WorkoutScrn
 import com.spirovski.kentapp.screens.login.LoginScreen
-import com.spirovski.kentapp.screens.mealdescription.MealDescriptionViewModel
+import com.spirovski.kentapp.screens.meal_description.MealDescriptionViewModel
+import com.spirovski.kentapp.screens.profile.ProfileScreen
 import com.spirovski.kentapp.screens.register.RegisterScreen
+import com.spirovski.kentapp.screens.trainer.TrainerScreen
 
 var navController: NavHostController? = null
 
@@ -58,7 +62,7 @@ fun NavGraph() {
         }
 
         composable<Routes.Profile> {
-            ProfileScrn()
+            ProfileScreen()
         }
 
         composable<Routes.Workout> { backStackEntry ->
@@ -68,6 +72,23 @@ fun NavGraph() {
 
         composable<Routes.Edit> {
             EditScreen()
+        }
+
+        composable<Routes.Exercise> {
+            ExercisesListScreen()
+        }
+
+        composable<Routes.ExerciseEdit> { backStackEntry ->
+            val route1 = backStackEntry.toRoute<Routes.ExerciseEdit>()
+            EditExercisesScreen(initialExerciseName = route1.exerciseName)
+        }
+
+        composable<Routes.Gym> {
+            GymScreen()
+        }
+
+        composable<Routes.Trainer> {
+            TrainerScreen()
         }
 
     }

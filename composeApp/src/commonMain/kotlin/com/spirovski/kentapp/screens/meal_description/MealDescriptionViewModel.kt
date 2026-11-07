@@ -1,4 +1,4 @@
-package com.spirovski.kentapp.screens.mealdescription
+package com.spirovski.kentapp.screens.meal_description
 
 import androidx.compose.runtime.mutableStateListOf
 import androidx.lifecycle.ViewModel
@@ -12,7 +12,5 @@ class MealDescriptionViewModel : ViewModel(), KoinComponent {
     fun addMeal(obrok: Meal) {
         meals.add(obrok)
     }
-
-
 
 }

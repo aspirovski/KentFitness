@@ -1,4 +1,4 @@
-package com.spirovski.kentapp.screens
+package com.spirovski.kentapp.screens.meals
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -44,6 +44,7 @@ import androidx.compose.ui.unit.dp
 import com.spirovski.kentapp.components.ButtonMeals
 import com.spirovski.kentapp.navigation.Routes
 import com.spirovski.kentapp.navigation.navigateToScreen
+import com.spirovski.kentapp.screens.home.TopShadow
 import kentapp.composeapp.generated.resources.Res
 import kentapp.composeapp.generated.resources.fitness_logo
 import org.jetbrains.compose.resources.painterResource

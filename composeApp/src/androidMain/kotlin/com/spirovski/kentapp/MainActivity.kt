@@ -7,7 +7,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
 import com.spirovski.kentapp.navigation.NavGraph
-import com.spirovski.kentapp.screens.HomeScrn
+import com.spirovski.kentapp.screens.gym.GymScreen
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {

@@ -1,4 +1,4 @@
-package com.spirovski.kentapp.screens
+package com.spirovski.kentapp.screens.workout
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.Image
@@ -41,7 +41,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -51,10 +50,11 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.spirovski.kentapp.navigation.Routes
 import com.spirovski.kentapp.navigation.navigateToScreen
+import com.spirovski.kentapp.screens.home.BottomBarTabs
+import com.spirovski.kentapp.screens.home.TopShadow
 import kentapp.composeapp.generated.resources.Res
 import kentapp.composeapp.generated.resources.fitness_logo
 import org.jetbrains.compose.resources.painterResource
-import kotlin.math.exp
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -70,7 +70,7 @@ fun WorkoutScrn(showWelcomeSnackbar: Boolean = true) {
     }
 
     val bottomBarIcons = listOf(
-        BottomBarTabs(icon = Icons.Default.Home, onClick = { navigateToScreen(Routes.Home)}),
+        BottomBarTabs(icon = Icons.Default.Home, onClick = { navigateToScreen(Routes.Home) }),
         BottomBarTabs(icon = Icons.Default.AccountCircle, onClick = {}),
         BottomBarTabs(icon = Icons.Default.Add, onClick = {}),
         BottomBarTabs(icon = Icons.Default.Tab, onClick = {})

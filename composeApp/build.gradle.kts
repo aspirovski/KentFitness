@@ -34,6 +34,21 @@ kotlin {
         }
         commonMain.dependencies {
 
+            implementation("dev.icerock.moko:permissions-compose:0.20.1")
+            implementation(libs.permissions)
+
+            implementation(libs.permissions.bluetooth)
+            implementation(libs.permissions.camera)
+            implementation(libs.permissions.gallery)
+            implementation(libs.permissions.location)
+            implementation(libs.permissions.notifications)
+
+            implementation(libs.kotlinx.datetime)
+
+            // Coil 3 Images
+            implementation("io.coil-kt.coil3:coil-compose:3.4.0")
+            implementation("io.coil-kt.coil3:coil-network-ktor3:3.4.0")
+
             // Icons
             implementation(libs.material.icons.extended)
 
@@ -46,8 +61,6 @@ kotlin {
 
             implementation(libs.koin.compose)
             implementation(libs.koin.compose.viewmodel)
-
-
 
             implementation(libs.compose.runtime)
             implementation(libs.compose.foundation)

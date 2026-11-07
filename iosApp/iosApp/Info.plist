@@ -3,6 +3,8 @@
 <plist version="1.0">
 <dict>
 	<key>CADisableMinimumFrameDurationOnPhone</key>
+	<key>NSUserNotificationsUsageDescription</key>
+    <string>Kent Fitness needs notification permission to remind you about your workouts.</string>
 	<true/>
 </dict>
 </plist>

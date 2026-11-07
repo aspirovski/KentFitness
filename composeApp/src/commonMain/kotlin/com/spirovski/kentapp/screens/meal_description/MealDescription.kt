@@ -1,35 +1,19 @@
-package com.spirovski.kentapp.screens.mealdescription
+package com.spirovski.kentapp.screens.meal_description
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.AccountCircle
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.Person
-import androidx.compose.material.icons.filled.Tab
-import androidx.compose.material3.BottomAppBar
-import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -45,13 +29,9 @@ import com.spirovski.kentapp.components.KentBottomAppBar
 import com.spirovski.kentapp.components.KentTopAppBar
 import com.spirovski.kentapp.components.UniTextField
 import com.spirovski.kentapp.model.Meal
-import com.spirovski.kentapp.navigation.Routes
 import com.spirovski.kentapp.navigation.navigateBack
-import com.spirovski.kentapp.navigation.navigateToScreen
-import com.spirovski.kentapp.screens.TopShadow
 import kentapp.composeapp.generated.resources.Res
 import kentapp.composeapp.generated.resources.fitness_logo
-import org.jetbrains.compose.resources.painterResource
 import org.koin.compose.viewmodel.koinViewModel
 
 //TODO: Koga otvorame postoechki meal, da gi ima vekje polni textfields
@@ -111,17 +91,20 @@ fun MealDescpt(initialMealName: String = "") {
 
                 Row(horizontalArrangement = Arrangement.spacedBy(3.dp), modifier = Modifier.padding(horizontal = 16.dp)) {
 
-                    UniTextField(value = mealCarbs,
+                    UniTextField(
+                        value = mealCarbs,
                         onValueChange = {mealCarbs = it},
                         placeholder = "Carbs",
                         modifier = Modifier.weight(1f))
 
-                    UniTextField(value = mealProtein,
+                    UniTextField(
+                        value = mealProtein,
                         onValueChange = {mealProtein = it},
                         placeholder = "Protein",
                         modifier = Modifier.weight(1f))
 
-                    UniTextField(value = mealFat,
+                    UniTextField(
+                        value = mealFat,
                         onValueChange = {mealFat = it},
                         placeholder = "Fat",
                         modifier = Modifier.weight(1f))

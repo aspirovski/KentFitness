@@ -29,7 +29,6 @@ import com.spirovski.kentapp.navigation.Routes
 import com.spirovski.kentapp.navigation.navigateToScreen
 import kentapp.composeapp.generated.resources.Res
 import kentapp.composeapp.generated.resources.fitness_logo
-import kotlinx.coroutines.launch
 
 @Composable
 @Preview
@@ -58,15 +57,20 @@ fun RegisterScreen() {
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center) {
 
-            UniTextField(value = firstName,
+            UniTextField(
+                value = firstName,
                 onValueChange = { firstName = it },
                 placeholder = "First Name",
+                unfocusedContainerColor = Color.White,
+                focusedContainerColor = Color.White,
+                placeholderColor = Color(0xFFAAAAAA),
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 40.dp, vertical = 12.dp)
             )
 
-            UniTextField(value = lastName,
+            UniTextField(
+                value = lastName,
                 onValueChange = { lastName = it },
                 placeholder = "Last Name",
                 modifier = Modifier
@@ -74,7 +78,8 @@ fun RegisterScreen() {
                     .padding(horizontal = 40.dp)
             )
 
-            UniTextField(value = mobileNumber,
+            UniTextField(
+                value = mobileNumber,
                 onValueChange = { mobileNumber = it },
                 placeholder = "Mobile Number",
                 modifier = Modifier
@@ -82,7 +87,8 @@ fun RegisterScreen() {
                     .padding(horizontal = 40.dp, vertical = 12.dp)
             )
 
-            UniTextField(value = email,
+            UniTextField(
+                value = email,
                 onValueChange = { email = it },
                 placeholder = "Email",
                 modifier = Modifier
@@ -90,7 +96,8 @@ fun RegisterScreen() {
                     .padding(horizontal = 40.dp)
             )
 
-            UniTextField(value = password,
+            UniTextField(
+                value = password,
                 onValueChange = { password = it },
                 placeholder = "Password",
                 modifier = Modifier
@@ -98,7 +105,8 @@ fun RegisterScreen() {
                     .padding(horizontal = 40.dp, vertical = 12.dp)
             )
 
-            UniTextField(value = repeatPassword,
+            UniTextField(
+                value = repeatPassword,
                 onValueChange = { repeatPassword = it },
                 placeholder = "Repeat Password",
                 modifier = Modifier

@@ -38,4 +38,17 @@ sealed interface Routes {
 
     @Serializable
     object Edit : Routes
+
+    @Serializable
+    object Exercise : Routes
+
+    @Serializable
+    data class ExerciseEdit(val exerciseName: String) : Routes
+
+    @Serializable
+    object Gym : Routes
+
+    @Serializable
+    object Trainer : Routes
+
 }

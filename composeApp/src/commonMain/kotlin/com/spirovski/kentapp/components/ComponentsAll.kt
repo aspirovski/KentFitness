@@ -9,11 +9,11 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.AccountCircle
 import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Tab
@@ -27,20 +27,18 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
-import androidx.compose.material3.TextFieldColors
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.spirovski.kentapp.navigation.Routes
 import com.spirovski.kentapp.navigation.navigateBack
 import com.spirovski.kentapp.navigation.navigateToScreen
-import com.spirovski.kentapp.screens.TopShadow
-import kentapp.composeapp.generated.resources.Res
-import kentapp.composeapp.generated.resources.fitness_logo
+import com.spirovski.kentapp.screens.home.TopShadow
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.painterResource
 
@@ -55,6 +53,8 @@ fun UniTextField(
     focusedIndicatorColor: Color = Color.Transparent,
     unfocusedContainerColor: Color = Color.LightGray,
     focusedContainerColor: Color = Color.LightGray,
+    placeholderColor: Color = Color.LightGray,
+    keyboardType: KeyboardType = KeyboardType.Text,
     modifier: Modifier = Modifier
 ) {
 
@@ -65,7 +65,10 @@ fun UniTextField(
         onValueChange = onValueChange,
         minLines = 1,
         maxLines = 50,
-        placeholder = { Text(placeholder) },
+        keyboardOptions = KeyboardOptions(
+            keyboardType = keyboardType
+        ),
+        placeholder = { Text(placeholder, color = placeholderColor) },
         modifier = modifier,
         colors = TextFieldDefaults.colors(
             unfocusedLabelColor = unFocusedLabelColor, focusedLabelColor = focusedLabelColor,
@@ -166,9 +169,9 @@ fun KentBottomAppBar() {
 }
 
 @Composable
-fun DivideHor(thickness: Dp = 2.dp) {
+fun DivideHor(thickness: Dp = 2.dp, modifier: Modifier) {
 
-    HorizontalDivider(modifier = Modifier.fillMaxWidth(),
+    HorizontalDivider(modifier = modifier,
         thickness = thickness)
 
 }

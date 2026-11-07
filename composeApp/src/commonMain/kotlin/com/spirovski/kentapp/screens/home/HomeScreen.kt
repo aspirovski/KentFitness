@@ -1,6 +1,7 @@
-package com.spirovski.kentapp.screens
+package com.spirovski.kentapp.screens.home
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -14,7 +15,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.rememberScrollState
@@ -49,9 +49,16 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Tab
+import androidx.compose.material3.AlertDialog
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.Dp
+import coil3.compose.AsyncImage
 import com.spirovski.kentapp.components.ButtonMeals
 import com.spirovski.kentapp.navigation.Routes
 import com.spirovski.kentapp.navigation.navigateToScreen
@@ -137,14 +144,62 @@ fun HomeScrn() {
 
             WorkoutTypeCard()
 
+            TrainerCard()
+
         }
     }
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun WorkoutTypeCard() {
+
+    var showDial by remember { mutableStateOf(false) }
+    var dialMessage by remember { mutableStateOf("") }
+
+    if (showDial) {
+
+        AlertDialog(
+            onDismissRequest = { showDial = false },
+            title = { Text("Exercise Name") },
+            text = {
+
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+
+                    Text(buildAnnotatedString {
+                        withStyle(style = SpanStyle(fontWeight = FontWeight.Bold)) {
+                            append("Body Part: ")
+                        }
+
+                        // OD KADE DA CRPI DATA - Body Part
+
+                    })
+
+                    Text(buildAnnotatedString {
+                        withStyle(style = SpanStyle(fontWeight = FontWeight.Bold)) {
+                            append("Description: ")
+                        }
+
+                        // OD KADE DA CRPI DATA - Exercise Description
+
+                    })
+
+                }
+
+            },
+            confirmButton = {
+                ButtonMeals(text = "ok",
+                    onClick = {
+                        showDial = false
+                    })
+            }
+        )
+
+    }
+
+
     Card(
-        modifier = Modifier.fillMaxWidth().height(200.dp).padding(horizontal = 16.dp),
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
         colors = CardDefaults.cardColors(Color.LightGray),
         shape = RoundedCornerShape(8.dp),
         elevation = CardDefaults.cardElevation(4.dp)
@@ -195,7 +250,13 @@ private fun WorkoutTypeCard() {
                 items(exercises.size) {
 
                     Box(
-                        modifier = Modifier.size(80.dp).background(Color(0xFF444444)),
+                        modifier = Modifier
+                            .size(80.dp)
+                            .background(Color(0xFF444444))
+                            .clickable {
+                                dialMessage = exercises[it]
+                                showDial = true
+                            },
                         contentAlignment = Alignment.Center
                     ) {
 
@@ -211,15 +272,94 @@ private fun WorkoutTypeCard() {
 
             }
 
-            ButtonMeals(text = "Edit Workout",
-                modifier = Modifier.fillMaxWidth(),
-                onClick = {
-                    navigateToScreen(Routes.Workout)
-                })
+            Spacer(modifier = Modifier.height(10.dp))
+
+            Row(modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween) {
+
+                ButtonMeals(text = "Edit Workout",
+                    onClick = {
+                        navigateToScreen(Routes.Workout)
+                    })
+
+                ButtonMeals(text = "Edit Exercises",
+                    onClick = {
+                        navigateToScreen(Routes.Exercise)
+                    })
+
+            }
+
+
 
         }
 
     }
+
+}
+
+@Composable
+fun TrainerCard() {
+
+    val trainerFirstName by remember { mutableStateOf("") }
+    val trainerLastName by remember { mutableStateOf("") }
+    val remainingDays by remember { mutableStateOf("") }
+    val remainingHours by remember { mutableStateOf("") }
+
+    Card(
+        modifier = Modifier.fillMaxWidth().padding(16.dp),
+        colors = CardDefaults.cardColors(Color.LightGray),
+        shape = RoundedCornerShape(8.dp),
+        elevation = CardDefaults.cardElevation(4.dp)
+    ) {
+
+        Column(modifier = Modifier.fillMaxSize().padding(12.dp),
+            horizontalAlignment = Alignment.CenterHorizontally) {
+
+            Row(
+                horizontalArrangement = Arrangement.Center,
+                modifier = Modifier.fillMaxSize().padding(horizontal = 8.dp)
+            ) {
+
+                AsyncImage(model = null,
+                    contentDescription = "HomeScreen Trainer Headshot",
+                    modifier = Modifier.size(80.dp),
+                    contentScale = ContentScale.Crop)
+
+                Column(modifier = Modifier.padding(start = 12.dp)) {
+
+                    Text(text = "Current Personal Trainer",
+                        fontWeight = FontWeight.Bold)
+
+                    Text(text = "$trainerFirstName $trainerLastName")
+
+                }
+
+            }
+
+            Spacer(modifier = Modifier.height(8.dp))
+
+            Row(modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically) {
+
+                Text(text = "Subscription remaining: ")
+
+                Text(text = "${remainingDays}d ${remainingHours}h",
+                    fontWeight = FontWeight.Bold,
+                    color = if (remainingDays < 5.toString()) Color.Red else Color.Black)
+
+                ButtonMeals(text = "Show All Trainers",
+                    onClick = {
+                        navigateToScreen(Routes.Trainer)
+                    })
+
+            }
+
+        }
+
+    }
+
 }
 
 @Composable
@@ -243,8 +383,6 @@ private fun MealsCard() {
                 )
 
                 Spacer(modifier = Modifier.width(8.dp))
-
-                //TODO: So Column dodaj ushte edno dugme "Add Meal" za dodavanje na meal vo delcheto
 
                 Button(
                     onClick = {
@@ -295,7 +433,7 @@ private fun MealsCard() {
 @Composable
 fun CurrentGoalsCard() {
     Card(
-        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
+        modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 8.dp),
         colors = CardDefaults.cardColors(Color.LightGray),
         shape = RoundedCornerShape(8.dp),
         elevation = CardDefaults.cardElevation(8.dp)
@@ -308,7 +446,7 @@ fun CurrentGoalsCard() {
         ) {
 
             Text(
-                " Current Goal: Cut \n Protein: 160g/160g \n Carbs: 380g/380g \n Fat: 40g/40g",
+                " Phase: Cut \n Protein: 160g/160g \n Carbs: 380g/380g \n Fat: 40g/40g",
                 modifier = Modifier.weight(1f).padding(vertical = 6.dp)
             )
 
@@ -322,6 +460,69 @@ fun CurrentGoalsCard() {
         }
 
     }
+}
+
+@Composable
+fun GymCard() {
+
+    val gymName by remember { mutableStateOf("") }
+    val remainingDays by remember { mutableStateOf("") }
+    val remainingHours by remember { mutableStateOf("") }
+
+    Card(
+        modifier = Modifier.fillMaxWidth().padding(16.dp),
+        colors = CardDefaults.cardColors(Color.LightGray),
+        shape = RoundedCornerShape(8.dp),
+        elevation = CardDefaults.cardElevation(4.dp)
+    ) {
+
+        Column(modifier = Modifier.fillMaxSize().padding(12.dp),
+            horizontalAlignment = Alignment.CenterHorizontally) {
+
+            Row(
+                horizontalArrangement = Arrangement.Center,
+                modifier = Modifier.fillMaxSize().padding(horizontal = 8.dp)
+            ) {
+
+                AsyncImage(model = null,
+                    contentDescription = "HomeScreen Gym Headshot",
+                    modifier = Modifier.size(80.dp),
+                    contentScale = ContentScale.Crop)
+
+                Column(modifier = Modifier.padding(start = 12.dp)) {
+
+                    Text(text = "Current Gym",
+                        fontWeight = FontWeight.Bold)
+
+                    Text(text = gymName)
+
+                }
+
+            }
+
+            Spacer(modifier = Modifier.height(8.dp))
+
+            Row(modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically) {
+
+                Text(text = "Subscription remaining: ")
+
+                Text(text = "${remainingDays}d ${remainingHours}h",
+                    fontWeight = FontWeight.Bold,
+                    color = if (remainingDays < 5.toString()) Color.Red else Color.Black)
+
+                ButtonMeals(text = "Show All Gyms",
+                    onClick = {
+                        navigateToScreen(Routes.Gym)
+                    })
+
+            }
+
+        }
+
+    }
+
 }
 
 @Composable
