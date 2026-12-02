@@ -31,8 +31,20 @@ kotlin {
             implementation(libs.compose.uiToolingPreview)
             implementation(libs.androidx.activity.compose)
             implementation(libs.koin.android)
+            implementation(libs.ktor.client.okhttp)
         }
+
+        iosMain.dependencies {
+            implementation(libs.ktor.client.darwin)
+        }
+
         commonMain.dependencies {
+
+            // Ktor
+            implementation(libs.ktor.client.core)
+            implementation(libs.ktor.client.content.negotiation)
+            implementation(libs.ktor.serialization.kotlinx.json)
+            implementation(libs.multiplatform.settings)
 
             implementation("dev.icerock.moko:permissions-compose:0.20.1")
             implementation(libs.permissions)
@@ -46,8 +58,8 @@ kotlin {
             implementation(libs.kotlinx.datetime)
 
             // Coil 3 Images
-            implementation("io.coil-kt.coil3:coil-compose:3.4.0")
-            implementation("io.coil-kt.coil3:coil-network-ktor3:3.4.0")
+            implementation(libs.coil.compose)
+            implementation(libs.coil.network.ktor3)
 
             // Icons
             implementation(libs.material.icons.extended)
@@ -71,9 +83,11 @@ kotlin {
             implementation(libs.androidx.lifecycle.viewmodelCompose)
             implementation(libs.androidx.lifecycle.runtimeCompose)
         }
+
         commonTest.dependencies {
             implementation(libs.kotlin.test)
         }
+
     }
 }
 

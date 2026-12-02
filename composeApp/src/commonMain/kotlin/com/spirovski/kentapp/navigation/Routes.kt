@@ -6,6 +6,13 @@ fun navigateToScreen(route: Any) {
     navController?.navigate(route)
 }
 
+fun navigateAndClear(route: Any) {
+    val controller = navController ?: return
+    controller.navigate(route) {
+        popUpTo(controller.graph.id) { inclusive = true }
+    }
+}
+
 fun navigateBack() {
     navController?.navigateUp()
 }

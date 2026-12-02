@@ -21,16 +21,21 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.spirovski.kentapp.data.TokenStorage
 import com.spirovski.kentapp.navigation.Routes
+import com.spirovski.kentapp.navigation.navigateAndClear
 import com.spirovski.kentapp.navigation.navigateToScreen
 import kentapp.composeapp.generated.resources.Res
 import kentapp.composeapp.generated.resources.fitness_logo
 import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.painterResource
+import org.koin.compose.koinInject
 
 @Composable
 @Preview
 fun KentSplashScreen() {
+
+    val tokenStorage = koinInject<TokenStorage>()
 
     val scale = remember { Animatable(0f) }
 
@@ -52,7 +57,7 @@ fun KentSplashScreen() {
         )
 
         delay(3000L)
-        navigateToScreen(Routes.Login)
+        navigateAndClear(if (tokenStorage.isLoggedIn) Routes.Home else Routes.Login)
 
     }
 

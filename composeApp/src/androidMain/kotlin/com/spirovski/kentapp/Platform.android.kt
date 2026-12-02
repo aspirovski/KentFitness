@@ -7,3 +7,5 @@ class AndroidPlatform : Platform {
 }
 
 actual fun getPlatform(): Platform = AndroidPlatform()
+
+actual val apiBaseUrl: String = "http://192.168.1.58:8000/api/v1/"
